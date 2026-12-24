@@ -1,0 +1,33 @@
+{
+  "name": "mcp-tool-token-budget",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI & MCP server that audits MCP tool schemas for context-window token bloat, flags oversized descriptions & collisions, estimates multi-turn USD overhead, and enforces CI token budgets.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "mcp-tool-token-budget": "./bin/mcp-tool-token-budget.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "demo": "node bin/mcp-tool-token-budget.mjs demo"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "context-window",
+    "token-budget",
+    "claude-code",
+    "cursor",
+    "codex",
+    "llm-cost",
+    "ainestra"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AthrunChen/mcp-tool-token-budget.git"
+  },
+  "homepage": "https://github.com/AthrunChen/mcp-tool-token-budget#readme"
+}

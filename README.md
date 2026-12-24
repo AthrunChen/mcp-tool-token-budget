@@ -1,0 +1,86 @@
+# MCP Tool Token Budget
+
+Zero-dependency CLI & MCP server that introspects live stdio MCP servers (or `mcpServers` configs / exported `tools/list` JSON), measures exact pre-turn context-window token bloat, estimates multi-turn USD overhead across flagship models, previews compact schemas, and enforces CI token budgets.
+
+> Built for **Claude Code**, **Cursor**, **Codex CLI**, and **Cline** users — runs directly on Node.js 20+ with **zero `npm install`**. Pair it with [Ainestra Cloud](https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=mcp-tool-token-budget) to switch seamlessly between flagship and budget models behind one unified API key (see [API docs](https://docs.ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=mcp-tool-token-budget)).
+
+## Why Audit MCP Tool Token Overhead?
+
+Every enabled MCP server injects its full `tools/list` JSON schema into **every single turn** of your coding session. Connecting 3–5 verbose MCP servers can silently consume 15,000–40,000 tokens before your first prompt.
+
+`mcp-tool-token-budget` gives you instant visibility and a CI guardrail:
+
+- **Live Stdio MCP Introspection**: Spawns any stdio MCP server, runs the JSON-RPC 2.0 `initialize` + `tools/list` handshake, and measures exact per-tool tokens.
+- **Client Config Auditing**: Point directly at `claude_desktop_config.json`, `.mcp.json`, or `.cursor/mcp.json` to see which server eats the most context.
+- **5 Bloat & Hygiene Checks**:
+  - `oversized_tool_description` — flags verbose multi-paragraph tool prose (>120 tokens)
+  - `deeply_nested_schema` — flags deeply nested `inputSchema` objects (depth ≥5)
+  - `excessive_properties` — flags bloated parameter lists (≥12 properties)
+  - `duplicate_tool_name` — catches cross-server tool name collisions
+  - `budget_exceeded` — exits with code `2` in CI when total tokens exceed `--max-tokens`
+- **Multi-Turn USD Cost Comparison**: Compares 50-turn uncached vs prompt-cached tool-schema overhead across `claude-opus-4-8`, `claude-fable-5`, `gpt-5.6-sol`, `deepseek-v4-pro`, `glm-5.2`, and `kimi-k3`.
+- **Safe Schema Compaction Preview**: Strips redundant `examples`/`title` noise and trims multi-paragraph descriptions to show instant % token reduction.
+
+## Quick Start (No npm Registry Required)
+
+```bash
+# Instant offline demo scorecard
+npx -y github:AthrunChen/mcp-tool-token-budget demo
+
+# Introspect any live stdio MCP server with a 3,000-token CI budget
+npx -y github:AthrunChen/mcp-tool-token-budget inspect-stdio --max-tokens 3000 -- node ./my-mcp-server.mjs
+
+# Audit an entire Claude Code / Cursor mcpServers config file
+npx -y github:AthrunChen/mcp-tool-token-budget audit-config ./.mcp.json --turns 50
+
+# Audit a static tools/list JSON export in CI
+npx -y github:AthrunChen/mcp-tool-token-budget audit-json ./tools.json --max-tokens 4000 --format json
+
+# Preview compacted tool schemas & token savings
+npx -y github:AthrunChen/mcp-tool-token-budget compact ./tools.json
+```
+
+Or clone and run with Node.js 20+:
+
+```bash
+git clone https://github.com/AthrunChen/mcp-tool-token-budget.git
+cd mcp-tool-token-budget
+node bin/mcp-tool-token-budget.mjs demo
+```
+
+## Built-in MCP Server
+
+Expose `audit_mcp_tools_json`, `estimate_mcp_session_cost`, and `compact_mcp_tools_preview` to your AI coding client:
+
+```json
+{
+  "mcpServers": {
+    "mcp-tool-token-budget": {
+      "command": "npx",
+      "args": ["-y", "github:AthrunChen/mcp-tool-token-budget", "mcp"]
+    }
+  }
+}
+```
+
+## Testing
+
+```bash
+npm test
+```
+
+Runs `node --test`, including a live stdio JSON-RPC `initialize` + `tools/list` self-introspection test.
+
+## Related Open-Source Tools
+
+- [prompt-cache-radar](https://github.com/AthrunChen/prompt-cache-radar) — Local diagnostic proxy & MCP server inspecting Anthropic/OpenAI prompt cache hit rates and prefix drift
+- [hyperframes-ai-assets](https://github.com/AthrunChen/hyperframes-ai-assets) — Declarative AI visual asset generator, lockfile cache & MCP server for HyperFrames / HTML video compositions
+- [ainestra-multimodal-mcp](https://github.com/AthrunChen/ainestra-multimodal-mcp) — MCP server for unified image, video, music, and 3D generation
+- [ainestra-cli](https://github.com/AthrunChen/ainestra-cli) — Terminal CLI for multi-vendor LLM chat and multimodal workflows
+- [ai-model-price-bench](https://github.com/AthrunChen/ai-model-price-bench) — Real-time LLM pricing & latency benchmarking CLI
+- [coding-agent-env-setup](https://github.com/AthrunChen/coding-agent-env-setup) — One-command config doctor for Claude Code, Codex, Cline, and OpenCode
+- [storyboard-asset-kit](https://github.com/AthrunChen/storyboard-asset-kit) — Multimodal storyboard-to-video asset pipeline CLI
+
+## License
+
+MIT © 2026 AthrunChen
