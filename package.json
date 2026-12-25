@@ -1,6 +1,6 @@
 {
   "name": "mcp-tool-token-budget",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Zero-dependency CLI & MCP server that audits MCP tool schemas for context-window token bloat, flags oversized descriptions & collisions, estimates multi-turn USD overhead, and enforces CI token budgets.",
   "type": "module",
   "license": "MIT",
@@ -12,6 +12,7 @@
   },
   "scripts": {
     "test": "node --test test/*.test.mjs",
+    "build:mcpb": "node scripts/build-mcpb.mjs",
     "demo": "node bin/mcp-tool-token-budget.mjs demo"
   },
   "keywords": [

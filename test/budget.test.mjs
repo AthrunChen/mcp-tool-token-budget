@@ -125,8 +125,19 @@ test('MCP JSON-RPC handlers audit JSON file and estimate session costs accuratel
       })
     );
 
-    const init = handleMcpRequest({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} });
+    const init = handleMcpRequest({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-03-26' } });
     assert.equal(init.result.serverInfo.name, 'mcp-tool-token-budget');
+    assert.equal(init.result.protocolVersion, '2025-03-26');
+    const list = handleMcpRequest({ jsonrpc: '2.0', id: 10, method: 'tools/list' });
+    assert.equal(list.result.tools.length, 3);
+    for (const tool of list.result.tools) {
+      assert.equal(tool.annotations.readOnlyHint, true);
+      assert.equal(tool.inputSchema.additionalProperties, false);
+    }
+    const srv = JSON.parse(fs.readFileSync(path.resolve('server.json'), 'utf8'));
+    assert.equal(srv.name, 'io.github.AthrunChen/mcp-tool-token-budget');
+    assert.equal(srv.packages[0].registryType, 'mcpb');
+    assert.match(srv.packages[0].fileSha256, /^[a-f0-9]{64}$/);
 
     const auditResp = handleMcpRequest({
       jsonrpc: '2.0',
@@ -145,6 +156,7 @@ test('MCP JSON-RPC handlers audit JSON file and estimate session costs accuratel
       params: { name: 'estimate_mcp_session_cost', arguments: { tool_tokens: 10000, turns: 50 } }
     });
     const costObj = JSON.parse(costResp.result.content[0].text);
+    assert.ok(costObj['deepseek-v4.1-flash'].uncachedSessionUsd < costObj['claude-opus-5-6'].uncachedSessionUsd);
     assert.ok(costObj['deepseek-v4-pro'].uncachedSessionUsd < costObj['claude-opus-4-8'].uncachedSessionUsd);
     assert.ok(estimateTokens('hello world') >= 1);
   } finally {

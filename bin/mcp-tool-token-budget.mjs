@@ -4,7 +4,7 @@ import { auditToolRegistries, compactToolSchemas, formatMarkdownReport } from '.
 import { introspectStdioServer } from '../src/introspect.mjs';
 import { normalizeToolsJsonInput, runMcpStdioServer } from '../src/mcp.mjs';
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 
 function parseArgs(argv) {
   const args = { _: [] };

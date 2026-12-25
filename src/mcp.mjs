@@ -2,17 +2,28 @@ import fs from 'node:fs';
 import readline from 'node:readline';
 import { auditToolRegistries, compactToolSchemas, estimateSessionCosts } from './analyzer.mjs';
 
+const SUPPORTED_PROTOCOL_VERSIONS = ['2025-03-26', '2024-11-05'];
+const DEFAULT_PROTOCOL_VERSION = '2025-03-26';
+
 const SERVER_INFO = {
   name: 'mcp-tool-token-budget',
-  version: '1.0.0'
+  version: '1.1.0'
 };
 
 export const MCP_TOOLS = [
   {
     name: 'audit_mcp_tools_json',
     description: 'Audit an exported MCP tools JSON file for context-window token overhead, oversized descriptions, deep schemas, and tool name collisions.',
+    annotations: {
+      title: 'Audit MCP Tools JSON',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    },
     inputSchema: {
       type: 'object',
+      additionalProperties: false,
       properties: {
         json_path: { type: 'string', description: 'Path to a JSON file containing { servers: [...] } or { tools: [...] }.' },
         max_tokens: { type: 'number', description: 'Optional token budget threshold.' },
@@ -24,8 +35,16 @@ export const MCP_TOOLS = [
   {
     name: 'estimate_mcp_session_cost',
     description: 'Estimate uncached vs prompt-cached USD overhead for a given MCP tool token count over a multi-turn coding session.',
+    annotations: {
+      title: 'Estimate MCP Session Cost',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    },
     inputSchema: {
       type: 'object',
+      additionalProperties: false,
       properties: {
         tool_tokens: { type: 'number', description: 'Total pre-turn MCP tool schema tokens.' },
         turns: { type: 'number', description: 'Number of turns in the session (default 50).' }
@@ -36,8 +55,16 @@ export const MCP_TOOLS = [
   {
     name: 'compact_mcp_tools_preview',
     description: 'Preview token savings by compacting verbose MCP tool descriptions and stripping redundant schema metadata.',
+    annotations: {
+      title: 'Preview Compacted MCP Schemas',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    },
     inputSchema: {
       type: 'object',
+      additionalProperties: false,
       properties: {
         tools: { type: 'array', description: 'Array of MCP tool objects ({ name, description, inputSchema }).' }
       },
@@ -66,11 +93,15 @@ export function handleMcpRequest(msg) {
   if (method === 'notifications/initialized') return null;
 
   if (method === 'initialize') {
+    const requested = params?.protocolVersion;
+    const protocolVersion = SUPPORTED_PROTOCOL_VERSIONS.includes(requested)
+      ? requested
+      : DEFAULT_PROTOCOL_VERSION;
     return {
       jsonrpc: '2.0',
       id,
       result: {
-        protocolVersion: '2024-11-05',
+        protocolVersion,
         capabilities: { tools: {} },
         serverInfo: SERVER_INFO
       }

@@ -1,0 +1,36 @@
+{
+  "manifest_version": "0.3",
+  "name": "mcp-tool-token-budget",
+  "display_name": "MCP Tool Token Budget Auditor",
+  "version": "1.1.0",
+  "description": "Audit MCP tool schemas for context-window token bloat, session cost overhead & CI token budgets.",
+  "author": {
+    "name": "AthrunChen",
+    "url": "https://github.com/AthrunChen"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AthrunChen/mcp-tool-token-budget"
+  },
+  "homepage": "https://github.com/AthrunChen/mcp-tool-token-budget",
+  "documentation": "https://docs.ainestracloud.com/",
+  "license": "MIT",
+  "keywords": ["mcp", "token-budget", "context-window", "claude-code", "cursor", "llm-cost"],
+  "server": {
+    "type": "node",
+    "entry_point": "bin/mcp-tool-token-budget.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/mcp-tool-token-budget.mjs", "mcp"]
+    }
+  },
+  "tools": [
+    { "name": "audit_mcp_tools_json", "description": "Audit exported MCP tool schemas for token bloat, nesting depth, and collisions." },
+    { "name": "estimate_mcp_session_cost", "description": "Estimate 50-turn uncached vs prompt-cached USD overhead across 2026-12 frontier models." },
+    { "name": "compact_mcp_tools_preview", "description": "Preview token reduction from compacting verbose MCP tool descriptions." }
+  ],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": { "node": ">=20.0.0" }
+  }
+}

@@ -3,13 +3,23 @@
  * how much MCP tool-schema overhead costs across multi-turn coding sessions.
  */
 export const MODEL_INPUT_RATES = {
+  'claude-opus-5-6': { inputPer1M: 5.0, cacheReadPer1M: 0.5 },
+  'claude-sonnet-5-6': { inputPer1M: 3.0, cacheReadPer1M: 0.3 },
   'claude-opus-4-8': { inputPer1M: 5.0, cacheReadPer1M: 0.5 },
   'claude-fable-5': { inputPer1M: 3.0, cacheReadPer1M: 0.3 },
+  'gpt-6.3-astra': { inputPer1M: 2.5, cacheReadPer1M: 0.25 },
+  'gpt-6.2-sol': { inputPer1M: 2.0, cacheReadPer1M: 0.2 },
   'gpt-5.6-sol': { inputPer1M: 2.0, cacheReadPer1M: 0.2 },
   'gpt-5.6-luna': { inputPer1M: 0.5, cacheReadPer1M: 0.05 },
+  'gemini-4-carbon': { inputPer1M: 1.25, cacheReadPer1M: 0.125 },
+  'deepseek-v4.1-flash': { inputPer1M: 0.2, cacheReadPer1M: 0.02 },
   'deepseek-v4-pro': { inputPer1M: 0.28, cacheReadPer1M: 0.028 },
+  'glm-5.3-flash': { inputPer1M: 0.4, cacheReadPer1M: 0.04 },
   'glm-5.2': { inputPer1M: 0.5, cacheReadPer1M: 0.05 },
-  'kimi-k3': { inputPer1M: 0.6, cacheReadPer1M: 0.06 }
+  'kimi-k2.7-code': { inputPer1M: 0.5, cacheReadPer1M: 0.05 },
+  'kimi-k3': { inputPer1M: 0.6, cacheReadPer1M: 0.06 },
+  'qwen-3.8-max': { inputPer1M: 0.8, cacheReadPer1M: 0.08 },
+  'minimax-m3': { inputPer1M: 0.45, cacheReadPer1M: 0.045 }
 };
 
 /**

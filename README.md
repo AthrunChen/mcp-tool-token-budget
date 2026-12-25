@@ -18,7 +18,7 @@ Every enabled MCP server injects its full `tools/list` JSON schema into **every 
   - `excessive_properties` — flags bloated parameter lists (≥12 properties)
   - `duplicate_tool_name` — catches cross-server tool name collisions
   - `budget_exceeded` — exits with code `2` in CI when total tokens exceed `--max-tokens`
-- **Multi-Turn USD Cost Comparison**: Compares 50-turn uncached vs prompt-cached tool-schema overhead across `claude-opus-4-8`, `claude-fable-5`, `gpt-5.6-sol`, `deepseek-v4-pro`, `glm-5.2`, and `kimi-k3`.
+- **Multi-Turn USD Cost Comparison**: Compares 50-turn uncached vs prompt-cached tool-schema overhead across 2026-12 frontier models (`claude-opus-5-6`, `claude-sonnet-5-6`, `gpt-6.3-astra`, `gpt-6.2-sol`, `gemini-4-carbon`, `deepseek-v4.1-flash`, `glm-5.3-flash`, `kimi-k2.7-code`, `qwen-3.8-max`, and `minimax-m3`).
 - **Safe Schema Compaction Preview**: Strips redundant `examples`/`title` noise and trims multi-paragraph descriptions to show instant % token reduction.
 
 ## Quick Start (No npm Registry Required)
@@ -48,9 +48,11 @@ cd mcp-tool-token-budget
 node bin/mcp-tool-token-budget.mjs demo
 ```
 
-## Built-in MCP Server
+## Built-in MCP Server (Official MCP Registry & `.mcpb` Bundle)
 
-Expose `audit_mcp_tools_json`, `estimate_mcp_session_cost`, and `compact_mcp_tools_preview` to your AI coding client:
+Published on the **Official MCP Registry** as `io.github.AthrunChen/mcp-tool-token-budget` ([registry.modelcontextprotocol.io](https://registry.modelcontextprotocol.io/v0.1/servers?search=mcp-tool-token-budget)) with a one-click SHA-256 verified `.mcpb` Desktop Extension bundle on [GitHub Releases](https://github.com/AthrunChen/mcp-tool-token-budget/releases/latest).
+
+Expose `audit_mcp_tools_json`, `estimate_mcp_session_cost`, and `compact_mcp_tools_preview` (MCP `2025-03-26` with full tool annotations) to your AI coding client:
 
 ```json
 {
