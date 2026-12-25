@@ -68,6 +68,15 @@ Expose `audit_mcp_tools_json`, `estimate_mcp_session_cost`, and `compact_mcp_too
 }
 ```
 
+
+### Docker (GHCR)
+
+Run the published multi-arch (`linux/amd64`, `linux/arm64`) OCI container image directly:
+
+```bash
+docker run --rm -i ghcr.io/athrunchen/mcp-tool-token-budget:latest
+```
+
 ## Testing
 
 ```bash
