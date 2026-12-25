@@ -1,0 +1,7 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": ["AthrunChen"],
+  "name": "mcp-tool-token-budget",
+  "homepage": "https://github.com/AthrunChen/mcp-tool-token-budget",
+  "documentation": "https://docs.ainestracloud.com/"
+}

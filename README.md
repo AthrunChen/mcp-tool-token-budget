@@ -1,5 +1,8 @@
 # MCP Tool Token Budget
 
+[![Glama MCP Server Score](https://glama.ai/mcp/servers/AthrunChen/mcp-tool-token-budget/badges/score.svg)](https://glama.ai/mcp/servers/AthrunChen/mcp-tool-token-budget)
+[![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-Active-2563eb)](https://registry.modelcontextprotocol.io/v0.1/servers?search=mcp-tool-token-budget)
+
 Zero-dependency CLI & MCP server that introspects live stdio MCP servers (or `mcpServers` configs / exported `tools/list` JSON), measures exact pre-turn context-window token bloat, estimates multi-turn USD overhead across flagship models, previews compact schemas, and enforces CI token budgets.
 
 > Built for **Claude Code**, **Cursor**, **Codex CLI**, and **Cline** users — runs directly on Node.js 20+ with **zero `npm install`**. Pair it with [Ainestra Cloud](https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=mcp-tool-token-budget) to switch seamlessly between flagship and budget models behind one unified API key (see [API docs](https://docs.ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=mcp-tool-token-budget)).
