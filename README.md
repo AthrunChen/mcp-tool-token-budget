@@ -2,6 +2,8 @@
 
 [![Glama MCP Server Score](https://glama.ai/mcp/servers/AthrunChen/mcp-tool-token-budget/badges/score.svg)](https://glama.ai/mcp/servers/AthrunChen/mcp-tool-token-budget)
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-Active-2563eb)](https://registry.modelcontextprotocol.io/v0.1/servers?search=mcp-tool-token-budget)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-athrunchen-mcp-tool-token-budget-bbcbac08/badge.svg)](https://www.tensorblock.co/mcp/servers/github-athrunchen-mcp-tool-token-budget-bbcbac08)
+
 
 Zero-dependency CLI & MCP server that introspects live stdio MCP servers (or `mcpServers` configs / exported `tools/list` JSON), measures exact pre-turn context-window token bloat, estimates multi-turn USD overhead across flagship models, previews compact schemas, and enforces CI token budgets.
 
