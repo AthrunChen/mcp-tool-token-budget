@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import readline from 'node:readline';
 import { auditToolRegistries, compactToolSchemas, estimateSessionCosts } from './analyzer.mjs';
+import { MCP_PROMPTS, getMcpPrompt } from './prompts.mjs';
 
 const SUPPORTED_PROTOCOL_VERSIONS = ['2025-03-26', '2024-11-05'];
 const DEFAULT_PROTOCOL_VERSION = '2025-03-26';
@@ -102,7 +103,7 @@ export function handleMcpRequest(msg) {
       id,
       result: {
         protocolVersion,
-        capabilities: { tools: {} },
+        capabilities: { tools: {}, prompts: { listChanged: false } },
         serverInfo: SERVER_INFO
       }
     };
@@ -113,6 +114,30 @@ export function handleMcpRequest(msg) {
       jsonrpc: '2.0',
       id,
       result: { tools: MCP_TOOLS }
+    };
+  }
+
+  if (method === 'prompts/list') {
+    return {
+      jsonrpc: '2.0',
+      id,
+      result: { prompts: MCP_PROMPTS }
+    };
+  }
+
+  if (method === 'prompts/get') {
+    const prompt = getMcpPrompt(params?.name, params?.arguments || {});
+    if (!prompt) {
+      return {
+        jsonrpc: '2.0',
+        id,
+        error: { code: -32602, message: `Unknown prompt: ${params?.name || ''}` }
+      };
+    }
+    return {
+      jsonrpc: '2.0',
+      id,
+      result: prompt
     };
   }
 

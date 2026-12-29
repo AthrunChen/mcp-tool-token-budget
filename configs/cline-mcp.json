@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "mcp-tool-token-budget": {
+      "command": "npx",
+      "args": ["-y", "github:AthrunChen/mcp-tool-token-budget", "mcp"],
+      "disabled": false,
+      "autoApprove": [
+        "audit_mcp_tools_json",
+        "estimate_mcp_session_cost",
+        "compact_mcp_tools_preview"
+      ]
+    }
+  }
+}

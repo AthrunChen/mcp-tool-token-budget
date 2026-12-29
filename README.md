@@ -1,5 +1,7 @@
 # MCP Tool Token Budget
 
+**English** · [简体中文](./README.zh-CN.md)
+
 [![Glama MCP Server Score](https://glama.ai/mcp/servers/AthrunChen/mcp-tool-token-budget/badges/score.svg)](https://glama.ai/mcp/servers/AthrunChen/mcp-tool-token-budget)
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-Active-2563eb)](https://registry.modelcontextprotocol.io/v0.1/servers?search=mcp-tool-token-budget)
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-athrunchen-mcp-tool-token-budget-bbcbac08/badge.svg)](https://www.tensorblock.co/mcp/servers/github-athrunchen-mcp-tool-token-budget-bbcbac08)
@@ -45,19 +47,39 @@ npx -y github:AthrunChen/mcp-tool-token-budget audit-json ./tools.json --max-tok
 npx -y github:AthrunChen/mcp-tool-token-budget compact ./tools.json
 ```
 
-Or clone and run with Node.js 20+:
+Or clone and run the included 1-click sample audit (`examples/sample-mcp-servers.json`) with Node.js 20+:
 
 ```bash
 git clone https://github.com/AthrunChen/mcp-tool-token-budget.git
 cd mcp-tool-token-budget
-node bin/mcp-tool-token-budget.mjs demo
+
+# 1) Audit the included 2-server sample (catches oversized_tool_description + duplicate_tool_name + budget exit code 2)
+node bin/mcp-tool-token-budget.mjs audit-json examples/sample-mcp-servers.json --max-tokens 400 --turns 50
+
+# 2) Preview lossless schema compaction (436 -> 276 tokens, 36.7% saved while preserving required/enum fields)
+node bin/mcp-tool-token-budget.mjs compact examples/sample-mcp-servers.json
 ```
 
 ## Built-in MCP Server (Official MCP Registry & `.mcpb` Bundle)
 
 Published on the **Official MCP Registry** as `io.github.AthrunChen/mcp-tool-token-budget` ([registry.modelcontextprotocol.io](https://registry.modelcontextprotocol.io/v0.1/servers?search=mcp-tool-token-budget)) with a one-click SHA-256 verified `.mcpb` Desktop Extension bundle on [GitHub Releases](https://github.com/AthrunChen/mcp-tool-token-budget/releases/latest).
 
-Expose `audit_mcp_tools_json`, `estimate_mcp_session_cost`, and `compact_mcp_tools_preview` (MCP `2025-03-26` with full tool annotations) to your AI coding client:
+Exposes **3 read-only tools** (`audit_mcp_tools_json`, `estimate_mcp_session_cost`, `compact_mcp_tools_preview`) and **3 ready-to-run MCP Prompts** (`prompts/list` & `prompts/get`, MCP `2025-03-26` with full tool annotations):
+
+| Prompt | Workflow | Arguments |
+| --- | --- | --- |
+| `audit_mcp_token_bloat` | Audit exported MCP tools JSON, flag collisions & bloat, quantify 50-turn cached vs uncached spend | `json_path` (required), `max_tokens`, `turns` |
+| `compact_mcp_server_schemas` | Pinpoint verbose schemas, preview token reduction %, generate CI guardrail command | `json_path` (required) |
+| `mcp_coding_session_budget_plan` | Model 50-turn frontier coding-agent spend across Claude 5.6, GPT-6.3, Gemini 4, DeepSeek V4.1 & Kimi K2.7 | `tool_tokens` (required), `turns` |
+
+### Drop-in Client Configs (`configs/`)
+
+Copy-paste directly into your MCP client:
+
+- **Claude Desktop**: [`configs/claude-desktop.json`](./configs/claude-desktop.json)
+- **Cursor**: [`configs/cursor-mcp.json`](./configs/cursor-mcp.json)
+- **Cline**: [`configs/cline-mcp.json`](./configs/cline-mcp.json) (pre-lists read-only `autoApprove` tools)
+- **Docker (GHCR read-only workspace mount)**: [`configs/docker-ghcr-mcp.json`](./configs/docker-ghcr-mcp.json)
 
 ```json
 {

@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "mcp-tool-token-budget": {
+      "command": "docker",
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "-v",
+        "${workspaceFolder}:/work:ro",
+        "ghcr.io/athrunchen/mcp-tool-token-budget:latest"
+      ]
+    }
+  }
+}
